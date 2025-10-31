@@ -5,50 +5,229 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png" />
-  <title>Frontend Mentor | NFT preview card component</title>
-  <!-- css -->
-  <link rel="stylesheet" href="./assets/css/style.css" />
+  <title>Frontend Mentor | NFT Preview Card Component (Improved)</title>
+
+  <style>
+    /* ---------- RESET ---------- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Outfit", sans-serif;
+      background: hsl(217, 54%, 11%);
+      color: hsl(215, 51%, 70%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      flex-direction: column;
+      padding: 1rem;
+    }
+
+    main {
+      background: rgba(21, 34, 56, 0.85);
+      backdrop-filter: blur(8px);
+      border-radius: 16px;
+      overflow: hidden;
+      width: 350px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s ease;
+      animation: fadeIn 0.7s ease-in;
+    }
+
+    main:hover {
+      transform: scale(1.02);
+    }
+
+    figure {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      margin: 1.5rem;
+    }
+
+    figure img {
+      width: 100%;
+      display: block;
+      border-radius: 10px;
+      transition: transform 0.4s ease;
+    }
+
+    figure::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: hsla(178, 100%, 50%, 0.4);
+      opacity: 0;
+      background-image: url('./assets/images/icon-view.svg');
+      background-repeat: no-repeat;
+      background-position: center;
+      transition: opacity 0.3s ease;
+    }
+
+    figure:hover::after {
+      opacity: 1;
+    }
+
+    figure:hover img {
+      transform: scale(1.1);
+    }
+
+    article {
+      padding: 0 1.5rem;
+    }
+
+    .title {
+      color: hsl(0, 0%, 100%);
+      font-size: 1.4rem;
+      margin: 0.5rem 0;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .title:hover {
+      color: hsl(178, 100%, 50%);
+    }
+
+    .description {
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .details {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid hsl(215, 32%, 27%);
+      margin: 1rem 1.5rem;
+      padding-bottom: 1rem;
+    }
+
+    .flex {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .detail__price {
+      color: hsl(178, 100%, 50%);
+      font-weight: 600;
+    }
+
+    .avatar {
+      display: flex;
+      align-items: center;
+      padding: 1rem 1.5rem 1.5rem;
+      gap: 0.8rem;
+    }
+
+    .nft__avatar img {
+      border-radius: 50%;
+      border: 1px solid white;
+      width: 35px;
+      height: 35px;
+    }
+
+    .nft__avatar-name {
+      font-size: 0.95rem;
+    }
+
+    .nft__avatar-name span {
+      color: hsl(0, 0%, 100%);
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .nft__avatar-name span:hover {
+      color: hsl(178, 100%, 50%);
+    }
+
+    footer {
+      margin-top: 1rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: hsl(215, 32%, 70%);
+    }
+
+    footer a {
+      color: hsl(178, 100%, 50%);
+      text-decoration: none;
+      transition: opacity 0.3s;
+    }
+
+    footer a:hover {
+      opacity: 0.7;
+    }
+
+    @media (max-width: 480px) {
+      main {
+        width: 90%;
+      }
+
+      .title {
+        font-size: 1.2rem;
+      }
+
+      .description {
+        font-size: 0.95rem;
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
 </head>
 
 <body>
   <main>
-    <h1 class="visually-hidden">NFT preview card component</h1>
+    <h1 class="visually-hidden">NFT Preview Card Component</h1>
     <figure class="nft__banner">
-      <img src="./assets/images/image-equilibrium.jpg" alt="" aria-hidden="true">
-      <figcaption class="visually-hidden">3d NFT Cube</figcaption>
+      <img src="./assets/images/image-equilibrium.jpg" alt="3D NFT cube showing balance and calm">
+      <figcaption>Equilibrium NFT Art</figcaption>
     </figure>
+
     <article>
-      <h2 class="title accent-clr">Equilibrium #3429</h2>
-      <p class="description">Our Equilibrium collection promotes balance and calm.</p>
+      <h2 class="title">Equilibrium #3429</h2>
+      <p class="description">Our Equilibrium collection promotes balance and calm through digital design and color harmony.</p>
     </article>
-    <section class="details d-flex-sb" aria-labelledby="title">
-      <h3 class="visually-hidden" id="title">Equilibrium Details </h3>
+
+    <section class="details">
       <div class="flex">
-        <img src="./assets/images/icon-ethereum.svg" width="11" height="18" alt="" aria-hidden="true">
-        <p class="detail detail__price">0.041 ETH</p>
+        <img src="./assets/images/icon-ethereum.svg" width="11" height="18" alt="Ethereum icon">
+        <p class="detail__price">0.041 ETH</p>
       </div>
       <div class="flex">
-        <img src="./assets/images/icon-clock.svg" width="11" height="18" alt="" aria-hidden="true">
-        <p class="detail"> 3 days left</p>
+        <img src="./assets/images/icon-clock.svg" width="11" height="18" alt="Clock icon">
+        <p class="detail">3 days left</p>
       </div>
     </section>
-    <section class="avatar" aria-labelledby="title">
-      <h3 class="visually-hidden" id="title"> NFT Author</h3>
+
+    <section class="avatar">
       <div class="nft__avatar">
-        <figure>
-          <img src="./assets/images/image-avatar.png" width="30" height="30" alt="headshot of Jules Wyvern">
-          <figcaption class="visually-hidden">A portrait of Jules Wyvern</figcaption>
-        </figure>
-        <p class="nft__avatar-name"> Creation of
-          <span class="accent-clr">Jules Wyvern</span>
-        </p>
+        <img src="./assets/images/image-avatar.png" alt="Headshot of Jules Wyvern">
       </div>
+      <p class="nft__avatar-name">Creation of <span>Jules Wyvern</span></p>
     </section>
   </main>
+
   <footer class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. Coded by <a href="#">Rebecca Padgett</a>
-    .
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>.
+    Coded & enhanced by <a href="#">Your Name</a>.
   </footer>
 </body>
-
 </html>
